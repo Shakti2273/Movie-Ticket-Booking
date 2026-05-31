@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineVault – Movie Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">CineVault</span>
+    </div>
+    <nav class="nav">
+      <a href="#movies" class="nav-link active">Movies</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#" class="nav-link" id="myBookingsBtn">My Bookings</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-ghost" id="loginToggle">Login</button>
+      <button class="btn-primary" id="registerToggle">Register</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <p class="hero-tag">NTPC LTD — MOVIE BOOKING SYSTEM</p>
+    <h1 class="hero-title">Book Your<br/><em>Perfect Seat</em></h1>
+    <p class="hero-sub">Real-time seat selection · Secure payments · Instant confirmation</p>
+    <a href="#movies" class="btn-primary hero-btn">Browse Movies ↓</a>
+  </div>
+  <div class="hero-ticker">
+    <span>NOW SHOWING &nbsp;•&nbsp; AVENGERS: ENDGAME &nbsp;•&nbsp; INTERSTELLAR &nbsp;•&nbsp; OPPENHEIMER &nbsp;•&nbsp; DUNE PART II &nbsp;•&nbsp; THE BATMAN &nbsp;•&nbsp; SPIDER-MAN &nbsp;•&nbsp;</span>
+    <span>NOW SHOWING &nbsp;•&nbsp; AVENGERS: ENDGAME &nbsp;•&nbsp; INTERSTELLAR &nbsp;•&nbsp; OPPENHEIMER &nbsp;•&nbsp; DUNE PART II &nbsp;•&nbsp; THE BATMAN &nbsp;•&nbsp; SPIDER-MAN &nbsp;•&nbsp;</span>
+  </div>
+</section>
+
+<!-- ===== SEARCH BAR ===== -->
+<section class="search-section">
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search movies, genres, directors..." />
+    <select id="genreFilter">
+      <option value="">All Genres</option>
+      <option value="Action">Action</option>
+      <option value="Drama">Drama</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+      <option value="Thriller">Thriller</option>
+      <option value="Horror">Horror</option>
+    </select>
+    <button class="btn-primary" id="searchBtn">Search</button>
+  </div>
+</section>
+
+<!-- ===== MOVIES GRID ===== -->
+<section class="movies-section" id="movies">
+  <div class="section-header">
+    <h2>Now Showing</h2>
+    <p>Select a movie to book your seat</p>
+  </div>
+  <div class="movies-grid" id="moviesGrid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how-it-works">
+  <div class="section-header">
+    <h2>How It Works</h2>
+    <p>Three simple steps to your perfect movie night</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🎥</div>
+      <h3>Browse Movies</h3>
+      <p>Explore available movies, showtimes, and read descriptions to find your perfect pick.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">💺</div>
+      <h3>Select Your Seat</h3>
+      <p>View real-time seat availability and choose the perfect spot in the theater for your show.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">✅</div>
+      <h3>Confirm & Pay</h3>
+      <p>Complete your booking with secure payment and receive instant digital confirmation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MOVIE MODAL ===== -->
+<div class="overlay" id="movieModalOverlay">
+  <div class="modal movie-modal" id="movieModal">
+    <button class="modal-close" id="closeMovieModal">✕</button>
+    <div class="movie-modal-body">
+      <div class="movie-modal-poster" id="modalPoster"></div>
+      <div class="movie-modal-info">
+        <div class="movie-badge" id="modalGenre"></div>
+        <h2 id="modalTitle"></h2>
+        <div class="movie-meta">
+          <span id="modalDuration">⏱</span>
+          <span id="modalRating">⭐</span>
+          <span id="modalLang">🗣</span>
+        </div>
+        <p id="modalDesc"></p>
+        <h4>Select Showtime</h4>
+        <div class="showtime-grid" id="showtimeGrid"></div>
+        <button class="btn-primary full-width" id="proceedToSeat">Select Seats →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEAT SELECTION MODAL ===== -->
+<div class="overlay" id="seatModalOverlay">
+  <div class="modal seat-modal" id="seatModal">
+    <button class="modal-close" id="closeSeatModal">✕</button>
+    <div class="seat-modal-header">
+      <h2 id="seatMovieTitle"></h2>
+      <div class="seat-info-bar">
+        <span id="seatShowInfo"></span>
+        <span id="seatDateInfo"></span>
+      </div>
+    </div>
+
+    <!-- Date Picker -->
+    <div class="date-picker-row">
+      <label>📅 Select Date:</label>
+      <input type="date" id="bookingDate" />
+    </div>
+
+    <!-- Screen Indicator -->
+    <div class="screen-label">
+      <div class="screen-bar">SCREEN</div>
+    </div>
+
+    <!-- Seat Map -->
+    <div class="seat-container" id="seatContainer">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Legend -->
+    <div class="seat-legend">
+      <div class="legend-item"><span class="legend-box available"></span> Available</div>
+      <div class="legend-item"><span class="legend-box booked"></span> Booked</div>
+      <div class="legend-item"><span class="legend-box selected"></span> Selected</div>
+    </div>
+
+    <!-- Summary -->
+    <div class="seat-summary">
+      <div>Selected: <strong id="selectedSeatsDisplay">None</strong></div>
+      <div>Total: <strong id="totalPrice">₹0</strong></div>
+      <button class="btn-primary" id="proceedToPayment">Proceed to Payment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOKING FORM MODAL ===== -->
+<div class="overlay" id="bookingFormOverlay">
+  <div class="modal booking-form-modal" id="bookingFormModal">
+    <button class="modal-close" id="closeBookingForm">✕</button>
+    <h2>Complete Your Booking</h2>
+    <div class="booking-summary-bar">
+      <span id="formMovieTitle"></span>
+      <span id="formShowInfo"></span>
+      <span id="formSeats"></span>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="formName" placeholder="Shakti Swarup Dash" required />
+      </div>
+      <div class="form-group">
+        <label>Employee ID / User ID *</label>
+        <input type="text" id="formEmpId" placeholder="EMP-2025-XXXX" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="formEmail" placeholder="you@ntpc.co.in" required />
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="formPhone" placeholder="+91 XXXXX XXXXX" required />
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="formGender">
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="formAge" placeholder="25" min="5" max="100" />
+      </div>
+    </div>
+
+    <h4>Payment Method</h4>
+    <div class="payment-methods">
+      <label class="payment-option">
+        <input type="radio" name="payment" value="upi" checked />
+        <span>UPI / GPay / PhonePe</span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="payment" value="card" />
+        <span>Debit / Credit Card</span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="payment" value="netbanking" />
+        <span>Net Banking</span>
+      </label>
+    </div>
+
+    <div class="booking-total-row">
+      <span>Total Amount:</span>
+      <strong id="formTotalAmount">₹0</strong>
+    </div>
+
+    <button class="btn-primary full-width" id="confirmBookingBtn">Confirm & Pay →</button>
+  </div>
+</div>
+
+<!-- ===== CONFIRMATION MODAL ===== -->
+<div class="overlay" id="confirmOverlay">
+  <div class="modal confirm-modal" id="confirmModal">
+    <div class="confirm-icon">🎟️</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Your ticket has been booked successfully.</p>
+    <div class="ticket-card" id="ticketCard">
+      <!-- Populated by JS -->
+    </div>
+    <div class="confirm-actions">
+      <button class="btn-ghost" id="downloadTicket">Download Ticket</button>
+      <button class="btn-primary" id="closeConfirm">Back to Movies</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MY BOOKINGS MODAL ===== -->
+<div class="overlay" id="myBookingsOverlay">
+  <div class="modal bookings-modal" id="myBookingsModal">
+    <button class="modal-close" id="closeMyBookings">✕</button>
+    <h2>My Bookings</h2>
+    <div id="bookingsList">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUTH MODALS ===== -->
+<div class="overlay" id="authOverlay">
+  <div class="modal auth-modal" id="authModal">
+    <button class="modal-close" id="closeAuth">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab">Login</button>
+      <button class="auth-tab" id="registerTab">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="auth-form">
+      <div class="form-group">
+        <label>Email / Employee ID</label>
+        <input type="text" id="loginId" placeholder="you@ntpc.co.in" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full-width" id="loginBtn">Login →</button>
+      <p class="auth-note">Demo: any email + password works</p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="auth-form hidden">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Your Name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Employee ID</label>
+        <input type="text" id="regEmpId" placeholder="EMP-2025-XXXX" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full-width" id="registerBtn">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">CineVault</span>
+      <p>A project by Shakti Swarup Dash<br/>Developed at NTPC Ltd., Talcher, Odisha</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="#movies">Movies</a>
+      <a href="#how-it-works">How It Works</a>
+    </div>
+    <div class="footer-links">
+      <h5>Tech Stack</h5>
+      <span>HTML5 / CSS3</span>
+      <span>JavaScript (ES6+)</span>
+      <span>MongoDB (Mongoose)</span>
+      <span>Node.js / Express</span>
+    </div>
+    <div class="footer-links">
+      <h5>Guided By</h5>
+      <span>Y. Sriniwas Rao (AGM-IT)</span>
+      <span>Sh. Subasish Das (Sr. Manager-IT)</span>
+      <span>Gandhi Engineering College, BBSR</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CineVault · NTPC Ltd. Movie Ticket Booking System · Reg. No. 2201292273</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

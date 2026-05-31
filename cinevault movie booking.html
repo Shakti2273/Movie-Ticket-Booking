@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineVault – Movie Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ===================================
+   CINEVAULT — MOVIE BOOKING SYSTEM
+   Aesthetic: Luxury Cinema / Dark Editorial
+   =================================== */
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --surface3: #22222f;
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(255,255,255,0.18);
+  --gold: #e8c97a;
+  --gold-dim: #b89a4a;
+  --red: #e84040;
+  --green: #3dba6e;
+  --green-light: #52d982;
+  --blue: #4d7fff;
+  --text: #f0eeea;
+  --text-dim: #9996a0;
+  --text-dimmer: #5c5a66;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 24px 64px rgba(0,0,0,0.6);
+  --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 3px; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #0a0a0f;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 11px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: #f0d890;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(232,201,122,0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-ghost:hover {
+  border-color: var(--border-hover);
+  background: var(--surface2);
+}
+
+.full-width { width: 100%; }
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo-icon { font-size: 22px; }
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.nav-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.nav-link:hover, .nav-link.active { color: var(--text); background: var(--surface2); }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 120px;
+  overflow: hidden;
+}
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(232,201,122,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,201,122,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse, rgba(232,201,122,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  border: 1px solid rgba(232,201,122,0.2);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 9vw, 96px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  color: var(--text-dim);
+  font-size: 16px;
+  font-weight: 300;
+  margin-bottom: 40px;
+  letter-spacing: 0.02em;
+}
+.hero-btn { font-size: 15px; padding: 14px 32px; }
+
+/* TICKER */
+.hero-ticker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+  white-space: nowrap;
+  display: flex;
+}
+.hero-ticker span {
+  display: inline-block;
+  animation: ticker 24s linear infinite;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold-dim);
+  padding-right: 48px;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== SEARCH ===== */
+.search-section {
+  padding: 40px 24px 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.search-bar {
+  display: flex;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  align-items: center;
+}
+.search-bar input,
+.search-bar select {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.search-bar input { flex: 1; }
+.search-bar input::placeholder { color: var(--text-dimmer); }
+.search-bar select {
+  border-left: 1px solid var(--border);
+  color: var(--text-dim);
+  cursor: pointer;
+  min-width: 140px;
+}
+.search-bar select option { background: var(--surface2); }
+
+/* ===== MOVIES ===== */
+.movies-section {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+.section-header {
+  margin-bottom: 40px;
+}
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.section-header p { color: var(--text-dim); font-size: 15px; }
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.movie-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+.movie-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.5);
+}
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.movie-poster-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--surface2);
+}
+.movie-poster-emoji {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+}
+.movie-rating-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  z-index: 2;
+}
+.movie-genre-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--gold);
+  color: #0a0a0f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  z-index: 2;
+}
+.movie-card-info {
+  padding: 16px;
+}
+.movie-card-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.movie-card-meta {
+  color: var(--text-dim);
+  font-size: 12px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.movie-card-btn {
+  width: 100%;
+  font-size: 13px;
+  padding: 9px;
+}
+
+/* ===== HOW IT WORKS ===== */
+.how-section {
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  padding: 0 24px;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.step-card:hover { border-color: rgba(232,201,122,0.3); }
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle at top right, rgba(232,201,122,0.05), transparent 70%);
+}
+.step-num {
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 900;
+  color: rgba(232,201,122,0.1);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.step-icon { font-size: 32px; margin-bottom: 16px; }
+.step-card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.step-card p { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+
+/* ===== OVERLAY & MODAL ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5,5,10,0.88);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+.overlay.active {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 860px;
+  position: relative;
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes slideUp {
+  from { transform: translateY(32px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 36px; height: 36px;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  z-index: 10;
+}
+.modal-close:hover { color: var(--text); background: var(--surface2); }
+
+/* ===== MOVIE MODAL ===== */
+.movie-modal { padding: 0; overflow: hidden; }
+.movie-modal-body {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 420px;
+}
+.movie-modal-poster {
+  background: var(--surface2);
+  font-size: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.movie-modal-info {
+  padding: 40px 40px 40px 36px;
+}
+.movie-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: #0a0a0f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+.movie-modal-info h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.movie-meta {
+  display: flex;
+  gap: 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.movie-modal-info p {
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+.movie-modal-info h4 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dimmer);
+  margin-bottom: 12px;
+}
+.showtime-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.showtime-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.showtime-chip:hover, .showtime-chip.active {
+  background: var(--gold);
+  color: #0a0a0f;
+  border-color: var(--gold);
+}
+
+/* ===== SEAT MODAL ===== */
+.seat-modal { max-width: 740px; padding: 36px; }
+.seat-modal-header { margin-bottom: 20px; padding-right: 40px; }
+.seat-modal-header h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.seat-info-bar {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.date-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.date-picker-row input[type="date"] {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.date-picker-row input[type="date"]:focus { border-color: var(--gold); }
+
+/* Screen */
+.screen-label { margin-bottom: 28px; text-align: center; }
+.screen-bar {
+  display: inline-block;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%);
+  border-radius: 4px 4px 0 0;
+  padding: 6px 80px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-dimmer);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  position: relative;
+}
+.screen-bar::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+/* Seat Map */
+.seat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.row-label {
+  width: 22px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dimmer);
+  text-align: center;
+  flex-shrink: 0;
+}
+.seat-spacer { flex: 1; }
+.seat {
+  width: 38px;
+  height: 34px;
+  border-radius: 6px 6px 4px 4px;
+  border: 1px solid transparent;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.seat:hover { transform: scale(1.1); background: var(--green-light); }
+.seat.booked {
+  background: var(--surface3);
+  color: var(--text-dimmer);
+  cursor: not-allowed;
+  border-color: var(--border);
+}
+.seat.booked:hover { transform: none; background: var(--surface3); }
+.seat.selected {
+  background: var(--gold);
+  color: #0a0a0f;
+  border-color: var(--gold);
+  box-shadow: 0 4px 12px rgba(232,201,122,0.4);
+}
+
+/* Legend */
+.seat-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.legend-box {
+  width: 22px; height: 18px;
+  border-radius: 4px;
+}
+.legend-box.available { background: var(--green); }
+.legend-box.booked { background: var(--surface3); border: 1px solid var(--border); }
+.legend-box.selected { background: var(--gold); }
+
+/* Summary */
+.seat-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.seat-summary > div { color: var(--text-dim); }
+.seat-summary strong { color: var(--text); }
+.seat-summary .btn-primary { margin-left: auto; flex-shrink: 0; }
+
+/* ===== BOOKING FORM MODAL ===== */
+.booking-form-modal { max-width: 600px; padding: 40px; }
+.booking-form-modal h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.booking-summary-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dimmer);
+}
+.form-group input,
+.form-group select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.form-group input::placeholder { color: var(--text-dimmer); }
+.form-group input:focus,
+.form-group select:focus { border-color: var(--gold); }
+.form-group select option { background: var(--surface2); }
+.booking-form-modal h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dimmer);
+  margin-bottom: 12px;
+}
+.payment-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-dim);
+  transition: all 0.15s;
+}
+.payment-option:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(232,201,122,0.06);
+  color: var(--text);
+}
+.payment-option input { accent-color: var(--gold); }
+.booking-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.booking-total-row strong { color: var(--gold); font-size: 20px; }
+
+/* ===== CONFIRM MODAL ===== */
+.confirm-modal {
+  max-width: 500px;
+  padding: 50px 40px;
+  text-align: center;
+}
+.confirm-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+  animation: bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes bounce { from { transform: scale(0); } to { transform: scale(1); } }
+.confirm-modal h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.confirm-modal > p {
+  color: var(--text-dim);
+  margin-bottom: 28px;
+}
+.ticket-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: left;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--green));
+}
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.ticket-row:last-child { border-bottom: none; }
+.ticket-row span:first-child { color: var(--text-dimmer); }
+.ticket-row span:last-child { color: var(--text); font-weight: 500; }
+.ticket-id {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--gold);
+  text-align: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  letter-spacing: 0.1em;
+}
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ===== MY BOOKINGS MODAL ===== */
+.bookings-modal { max-width: 700px; padding: 40px; }
+.bookings-modal h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin-bottom: 24px;
+  padding-right: 40px;
+}
+.booking-list-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.booking-list-movie {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.booking-list-details { font-size: 13px; color: var(--text-dim); }
+.booking-list-status {
+  background: rgba(61,186,110,0.12);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(61,186,110,0.2);
+}
+.no-bookings {
+  text-align: center;
+  color: var(--text-dimmer);
+  padding: 48px 0;
+}
+.no-bookings p { margin-bottom: 4px; }
+.no-bookings .hint { font-size: 13px; }
+
+/* ===== AUTH MODAL ===== */
+.auth-modal { max-width: 440px; padding: 40px; }
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 28px;
+  background: var(--surface2);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+.auth-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.auth-tab.active {
+  background: var(--gold);
+  color: #0a0a0f;
+  font-weight: 600;
+}
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+.auth-form.hidden { display: none; }
+.auth-note { font-size: 12px; color: var(--text-dimmer); text-align: center; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  z-index: 999;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: rgba(61,186,110,0.4); }
+.toast.error { border-color: rgba(232,64,64,0.4); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.footer-brand p {
+  color: var(--text-dimmer);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.footer-brand .logo-icon { font-size: 20px; }
+.footer-brand .logo-text { font-size: 18px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links h5 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dimmer);
+  margin-bottom: 4px;
+}
+.footer-links a, .footer-links span {
+  color: var(--text-dim);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding: 20px 24px;
+  text-align: center;
+}
+.footer-bottom p {
+  color: var(--text-dimmer);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .header-inner { gap: 16px; }
+  .nav { display: none; }
+  .movie-modal-body { grid-template-columns: 1fr; }
+  .movie-modal-poster { height: 180px; font-size: 60px; }
+  .movie-modal-info { padding: 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .payment-methods { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .seat-modal { padding: 20px; }
+  .seat { width: 32px; height: 28px; font-size: 9px; }
+}
+@media (max-width: 480px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .movies-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .hero-title { font-size: 44px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">CineVault</span>
+    </div>
+    <nav class="nav">
+      <a href="#movies" class="nav-link active">Movies</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#" class="nav-link" id="myBookingsBtn">My Bookings</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-ghost" id="loginToggle">Login</button>
+      <button class="btn-primary" id="registerToggle">Register</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <p class="hero-tag">NTPC LTD — MOVIE BOOKING SYSTEM</p>
+    <h1 class="hero-title">Book Your<br/><em>Perfect Seat</em></h1>
+    <p class="hero-sub">Real-time seat selection · Secure payments · Instant confirmation</p>
+    <a href="#movies" class="btn-primary hero-btn">Browse Movies ↓</a>
+  </div>
+  <div class="hero-ticker">
+    <span>NOW SHOWING &nbsp;•&nbsp; AVENGERS: ENDGAME &nbsp;•&nbsp; INTERSTELLAR &nbsp;•&nbsp; OPPENHEIMER &nbsp;•&nbsp; DUNE PART II &nbsp;•&nbsp; THE BATMAN &nbsp;•&nbsp; SPIDER-MAN &nbsp;•&nbsp;</span>
+    <span>NOW SHOWING &nbsp;•&nbsp; AVENGERS: ENDGAME &nbsp;•&nbsp; INTERSTELLAR &nbsp;•&nbsp; OPPENHEIMER &nbsp;•&nbsp; DUNE PART II &nbsp;•&nbsp; THE BATMAN &nbsp;•&nbsp; SPIDER-MAN &nbsp;•&nbsp;</span>
+  </div>
+</section>
+
+<!-- ===== SEARCH BAR ===== -->
+<section class="search-section">
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search movies, genres, directors..." />
+    <select id="genreFilter">
+      <option value="">All Genres</option>
+      <option value="Action">Action</option>
+      <option value="Drama">Drama</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+      <option value="Thriller">Thriller</option>
+      <option value="Horror">Horror</option>
+    </select>
+    <button class="btn-primary" id="searchBtn">Search</button>
+  </div>
+</section>
+
+<!-- ===== MOVIES GRID ===== -->
+<section class="movies-section" id="movies">
+  <div class="section-header">
+    <h2>Now Showing</h2>
+    <p>Select a movie to book your seat</p>
+  </div>
+  <div class="movies-grid" id="moviesGrid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how-it-works">
+  <div class="section-header">
+    <h2>How It Works</h2>
+    <p>Three simple steps to your perfect movie night</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🎥</div>
+      <h3>Browse Movies</h3>
+      <p>Explore available movies, showtimes, and read descriptions to find your perfect pick.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">💺</div>
+      <h3>Select Your Seat</h3>
+      <p>View real-time seat availability and choose the perfect spot in the theater for your show.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">✅</div>
+      <h3>Confirm & Pay</h3>
+      <p>Complete your booking with secure payment and receive instant digital confirmation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MOVIE MODAL ===== -->
+<div class="overlay" id="movieModalOverlay">
+  <div class="modal movie-modal" id="movieModal">
+    <button class="modal-close" id="closeMovieModal">✕</button>
+    <div class="movie-modal-body">
+      <div class="movie-modal-poster" id="modalPoster"></div>
+      <div class="movie-modal-info">
+        <div class="movie-badge" id="modalGenre"></div>
+        <h2 id="modalTitle"></h2>
+        <div class="movie-meta">
+          <span id="modalDuration">⏱</span>
+          <span id="modalRating">⭐</span>
+          <span id="modalLang">🗣</span>
+        </div>
+        <p id="modalDesc"></p>
+        <h4>Select Showtime</h4>
+        <div class="showtime-grid" id="showtimeGrid"></div>
+        <button class="btn-primary full-width" id="proceedToSeat">Select Seats →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEAT SELECTION MODAL ===== -->
+<div class="overlay" id="seatModalOverlay">
+  <div class="modal seat-modal" id="seatModal">
+    <button class="modal-close" id="closeSeatModal">✕</button>
+    <div class="seat-modal-header">
+      <h2 id="seatMovieTitle"></h2>
+      <div class="seat-info-bar">
+        <span id="seatShowInfo"></span>
+        <span id="seatDateInfo"></span>
+      </div>
+    </div>
+
+    <!-- Date Picker -->
+    <div class="date-picker-row">
+      <label>📅 Select Date:</label>
+      <input type="date" id="bookingDate" />
+    </div>
+
+    <!-- Screen Indicator -->
+    <div class="screen-label">
+      <div class="screen-bar">SCREEN</div>
+    </div>
+
+    <!-- Seat Map -->
+    <div class="seat-container" id="seatContainer">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Legend -->
+    <div class="seat-legend">
+      <div class="legend-item"><span class="legend-box available"></span> Available</div>
+      <div class="legend-item"><span class="legend-box booked"></span> Booked</div>
+      <div class="legend-item"><span class="legend-box selected"></span> Selected</div>
+    </div>
+
+    <!-- Summary -->
+    <div class="seat-summary">
+      <div>Selected: <strong id="selectedSeatsDisplay">None</strong></div>
+      <div>Total: <strong id="totalPrice">₹0</strong></div>
+      <button class="btn-primary" id="proceedToPayment">Proceed to Payment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOKING FORM MODAL ===== -->
+<div class="overlay" id="bookingFormOverlay">
+  <div class="modal booking-form-modal" id="bookingFormModal">
+    <button class="modal-close" id="closeBookingForm">✕</button>
+    <h2>Complete Your Booking</h2>
+    <div class="booking-summary-bar">
+      <span id="formMovieTitle"></span>
+      <span id="formShowInfo"></span>
+      <span id="formSeats"></span>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="formName" placeholder="Shakti Swarup Dash" required />
+      </div>
+      <div class="form-group">
+        <label>Employee ID / User ID *</label>
+        <input type="text" id="formEmpId" placeholder="EMP-2025-XXXX" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="formEmail" placeholder="you@ntpc.co.in" required />
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="formPhone" placeholder="+91 XXXXX XXXXX" required />
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="formGender">
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="formAge" placeholder="25" min="5" max="100" />
+      </div>
+    </div>
+
+    <h4>Payment Method</h4>
+    <div class="payment-methods">
+      <label class="payment-option">
+        <input type="radio" name="payment" value="upi" checked />
+        <span>UPI / GPay / PhonePe</span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="payment" value="card" />
+        <span>Debit / Credit Card</span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="payment" value="netbanking" />
+        <span>Net Banking</span>
+      </label>
+    </div>
+
+    <div class="booking-total-row">
+      <span>Total Amount:</span>
+      <strong id="formTotalAmount">₹0</strong>
+    </div>
+
+    <button class="btn-primary full-width" id="confirmBookingBtn">Confirm & Pay →</button>
+  </div>
+</div>
+
+<!-- ===== CONFIRMATION MODAL ===== -->
+<div class="overlay" id="confirmOverlay">
+  <div class="modal confirm-modal" id="confirmModal">
+    <div class="confirm-icon">🎟️</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Your ticket has been booked successfully.</p>
+    <div class="ticket-card" id="ticketCard">
+      <!-- Populated by JS -->
+    </div>
+    <div class="confirm-actions">
+      <button class="btn-ghost" id="downloadTicket">Download Ticket</button>
+      <button class="btn-primary" id="closeConfirm">Back to Movies</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MY BOOKINGS MODAL ===== -->
+<div class="overlay" id="myBookingsOverlay">
+  <div class="modal bookings-modal" id="myBookingsModal">
+    <button class="modal-close" id="closeMyBookings">✕</button>
+    <h2>My Bookings</h2>
+    <div id="bookingsList">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUTH MODALS ===== -->
+<div class="overlay" id="authOverlay">
+  <div class="modal auth-modal" id="authModal">
+    <button class="modal-close" id="closeAuth">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab">Login</button>
+      <button class="auth-tab" id="registerTab">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="auth-form">
+      <div class="form-group">
+        <label>Email / Employee ID</label>
+        <input type="text" id="loginId" placeholder="you@ntpc.co.in" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full-width" id="loginBtn">Login →</button>
+      <p class="auth-note">Demo: any email + password works</p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="auth-form hidden">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Your Name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Employee ID</label>
+        <input type="text" id="regEmpId" placeholder="EMP-2025-XXXX" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full-width" id="registerBtn">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">CineVault</span>
+      <p>A project by Shakti Swarup Dash<br/>Developed at NTPC Ltd., Talcher, Odisha</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="#movies">Movies</a>
+      <a href="#how-it-works">How It Works</a>
+    </div>
+    <div class="footer-links">
+      <h5>Tech Stack</h5>
+      <span>HTML5 / CSS3</span>
+      <span>JavaScript (ES6+)</span>
+      <span>MongoDB (Mongoose)</span>
+      <span>Node.js / Express</span>
+    </div>
+    <div class="footer-links">
+      <h5>Guided By</h5>
+      <span>Y. Sriniwas Rao (AGM-IT)</span>
+      <span>Sh. Subasish Das (Sr. Manager-IT)</span>
+      <span>Gandhi Engineering College, BBSR</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CineVault · NTPC Ltd. Movie Ticket Booking System · Reg. No. 2201292273</p>
+  </div>
+</footer>
+
+<script>
+/* ===================================
+   CINEVAULT — APP.JS
+   Movie Ticket Booking System
+   Developed at NTPC Ltd., Talcher, Odisha
+   By: Shakti Swarup Dash (Reg: 2201292273)
+   =================================== */
+
+'use strict';
+
+// ============================================================
+// DATA: MOVIES DATABASE
+// ============================================================
+const MOVIES = [
+  {
+    id: 1,
+    title: 'Avengers: Endgame',
+    genre: 'Action',
+    duration: '3h 1m',
+    rating: '8.4',
+    language: 'English',
+    emoji: '🦸',
+    bgColor: '#1a0a2e',
+    accentColor: '#7b2fff',
+    description: 'After Thanos wiped out half the universe, the remaining Avengers must reverse his actions in one final, desperate mission. The ultimate crossover event featuring every MCU hero.',
+    showtimes: ['10:00 AM', '1:30 PM', '5:00 PM', '9:00 PM'],
+    price: 220,
+    cast: 'Robert Downey Jr., Chris Evans, Scarlett Johansson',
+    bookedSeats: ['L3', 'L4', 'R1', 'R2', 'R8', 'L8', 'L9']
+  },
+  {
+    id: 2,
+    title: 'Interstellar',
+    genre: 'Sci-Fi',
+    duration: '2h 49m',
+    rating: '8.7',
+    language: 'English',
+    emoji: '🚀',
+    bgColor: '#000d1a',
+    accentColor: '#0066ff',
+    description: 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity\'s survival. A visually stunning and emotionally powerful exploration of time, love, and sacrifice.',
+    showtimes: ['11:00 AM', '2:45 PM', '6:30 PM', '10:15 PM'],
+    price: 250,
+    cast: 'Matthew McConaughey, Anne Hathaway, Jessica Chastain',
+    bookedSeats: ['L1', 'L2', 'R5', 'R6', 'L6', 'R10']
+  },
+  {
+    id: 3,
+    title: 'Oppenheimer',
+    genre: 'Drama',
+    duration: '3h 0m',
+    rating: '8.3',
+    language: 'English',
+    emoji: '⚛️',
+    bgColor: '#1a0800',
+    accentColor: '#ff4400',
+    description: 'The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II. A grand, ambitious epic from Christopher Nolan.',
+    showtimes: ['10:30 AM', '2:00 PM', '5:30 PM', '9:30 PM'],
+    price: 240,
+    cast: 'Cillian Murphy, Emily Blunt, Matt Damon',
+    bookedSeats: ['R3', 'R4', 'L5', 'L7', 'R9']
+  },
+  {
+    id: 4,
+    title: 'Dune: Part Two',
+    genre: 'Sci-Fi',
+    duration: '2h 46m',
+    rating: '8.5',
+    language: 'English',
+    emoji: '🏜️',
+    bgColor: '#1a1200',
+    accentColor: '#cc8800',
+    description: 'Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family. A breathtaking continuation of the epic saga.',
+    showtimes: ['10:00 AM', '1:00 PM', '4:15 PM', '7:30 PM'],
+    price: 260,
+    cast: 'Timothée Chalamet, Zendaya, Josh Brolin',
+    bookedSeats: ['L2', 'L3', 'R7', 'R8', 'L9', 'L10']
+  },
+  {
+    id: 5,
+    title: 'The Batman',
+    genre: 'Thriller',
+    duration: '2h 56m',
+    rating: '7.8',
+    language: 'English',
+    emoji: '🦇',
+    bgColor: '#000a0d',
+    accentColor: '#001eff',
+    description: 'When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate the city\'s hidden corruption. A gripping neo-noir crime thriller.',
+    showtimes: ['12:00 PM', '3:30 PM', '7:00 PM', '10:30 PM'],
+    price: 210,
+    cast: 'Robert Pattinson, Zoë Kravitz, Paul Dano',
+    bookedSeats: ['L4', 'L5', 'R2', 'R3', 'L7']
+  },
+  {
+    id: 6,
+    title: 'Spider-Man: No Way Home',
+    genre: 'Action',
+    duration: '2h 28m',
+    rating: '8.2',
+    language: 'English / Hindi',
+    emoji: '🕷️',
+    bgColor: '#0d0019',
+    accentColor: '#cc0000',
+    description: 'With Spider-Man\'s identity now revealed, Peter Parker asks Doctor Strange for help, opening the multiverse to unfathomable consequences. The most epic Spider-Man adventure yet.',
+    showtimes: ['9:30 AM', '12:30 PM', '3:30 PM', '6:30 PM', '9:30 PM'],
+    price: 230,
+    cast: 'Tom Holland, Zendaya, Benedict Cumberbatch',
+    bookedSeats: ['R1', 'R4', 'L1', 'L6', 'R6', 'L10']
+  },
+  {
+    id: 7,
+    title: 'Kalki 2898 AD',
+    genre: 'Action',
+    duration: '2h 57m',
+    rating: '7.5',
+    language: 'Telugu / Hindi',
+    emoji: '🌏',
+    bgColor: '#0a0a00',
+    accentColor: '#ff9900',
+    description: 'Set in a post-apocalyptic world, the movie combines Hindu mythology with futuristic elements. Prabhas plays a bounty hunter who is destined to become Kalki, the final avatar of Vishnu.',
+    showtimes: ['10:00 AM', '1:00 PM', '4:00 PM', '7:00 PM'],
+    price: 200,
+    cast: 'Prabhas, Deepika Padukone, Amitabh Bachchan',
+    bookedSeats: ['L2', 'R5', 'R6', 'L8']
+  },
+  {
+    id: 8,
+    title: 'A Quiet Place',
+    genre: 'Horror',
+    duration: '1h 30m',
+    rating: '7.5',
+    language: 'English',
+    emoji: '🤫',
+    bgColor: '#050005',
+    accentColor: '#880000',
+    description: 'In a post-apocalyptic world, a family is forced to live in near silence while hiding from creatures that hunt by sound. A masterclass in tension and atmosphere.',
+    showtimes: ['11:30 AM', '2:15 PM', '5:00 PM', '8:00 PM'],
+    price: 190,
+    cast: 'Emily Blunt, John Krasinski, Millicent Simmonds',
+    bookedSeats: ['L3', 'L4', 'R3', 'R4', 'L7', 'R7']
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  currentMovie: null,
+  selectedShowtime: null,
+  selectedSeats: [],
+  bookedSeats: {}, // per movieId + date
+  bookings: [],    // confirmed bookings
+  user: null,
+  filteredMovies: [...MOVIES]
+};
+
+// ============================================================
+// UTILITY
+// ============================================================
+function $(id) { return document.getElementById(id); }
+
+function showToast(message, type = 'default') {
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.className = `toast show ${type}`;
+  setTimeout(() => { toast.className = 'toast'; }, 3200);
+}
+
+function openOverlay(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+function closeOverlay(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('active');
+}
+
+function generateTicketId() {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let id = 'CVT-';
+  for (let i = 0; i < 10; i++) id += chars[Math.floor(Math.random() * chars.length)];
+  return id;
+}
+
+function getTodayDate() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return 'Date not selected';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+// ============================================================
+// RENDER MOVIES GRID
+// ============================================================
+function renderMovies(movies) {
+  const grid = $('moviesGrid');
+  if (!movies.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-dimmer)">
+      <div style="font-size:48px;margin-bottom:14px">🎭</div>
+      <p>No movies found matching your search.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = movies.map(m => `
+    <div class="movie-card" data-id="${m.id}" onclick="openMovieModal(${m.id})">
+      <div class="movie-poster" style="background: linear-gradient(160deg, ${m.bgColor}, #0a0a0f);">
+        <div class="movie-poster-bg"></div>
+        <div class="movie-poster-emoji">${m.emoji}</div>
+        <div class="movie-rating-badge">⭐ ${m.rating}</div>
+        <div class="movie-genre-badge">${m.genre}</div>
+      </div>
+      <div class="movie-card-info">
+        <div class="movie-card-title">${m.title}</div>
+        <div class="movie-card-meta">
+          <span>⏱ ${m.duration}</span>
+          <span>₹${m.price}</span>
+        </div>
+        <button class="btn-primary movie-card-btn" onclick="event.stopPropagation(); openMovieModal(${m.id})">Book Now</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// MOVIE MODAL
+// ============================================================
+function openMovieModal(id) {
+  const movie = MOVIES.find(m => m.id === id);
+  if (!movie) return;
+  state.currentMovie = movie;
+  state.selectedShowtime = null;
+
+  $('modalPoster').style.cssText = `background: linear-gradient(160deg, ${movie.bgColor}, #0a0a0f); font-size: 90px; display: flex; align-items: center; justify-content: center;`;
+  $('modalPoster').textContent = movie.emoji;
+  $('modalGenre').textContent = movie.genre;
+  $('modalTitle').textContent = movie.title;
+  $('modalDuration').textContent = `⏱ ${movie.duration}`;
+  $('modalRating').textContent = `⭐ ${movie.rating} / 10`;
+  $('modalLang').textContent = `🗣 ${movie.language}`;
+  $('modalDesc').textContent = movie.description;
+
+  $('showtimeGrid').innerHTML = movie.showtimes.map(t => `
+    <div class="showtime-chip" onclick="selectShowtime(this, '${t}')">${t}</div>
+  `).join('');
+
+  openOverlay('movieModalOverlay');
+}
+
+function selectShowtime(el, time) {
+  document.querySelectorAll('.showtime-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  state.selectedShowtime = time;
+}
+
+$('closeMovieModal').addEventListener('click', () => closeOverlay('movieModalOverlay'));
+$('movieModalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeOverlay('movieModalOverlay');
+});
+
+$('proceedToSeat').addEventListener('click', () => {
+  if (!state.selectedShowtime) {
+    showToast('Please select a showtime first', 'error');
+    return;
+  }
+  closeOverlay('movieModalOverlay');
+  openSeatModal();
+});
+
+// ============================================================
+// SEAT SELECTION MODAL
+// ============================================================
+
+// Seat layout: Left block (L1-L10) + Right block (R1-R10)
+// 2 rows of 5 on each side
+const SEAT_LAYOUT = [
+  { row: 'A', left: ['L1','L2','L3','L4','L5'], right: ['R1','R2','R3','R4','R5'] },
+  { row: 'B', left: ['L6','L7','L8','L9','L10'], right: ['R6','R7','R8','R9','R10'] }
+];
+
+function getBookedSeatsKey() {
+  const date = $('bookingDate').value || getTodayDate();
+  return `${state.currentMovie.id}_${date}`;
+}
+
+function getBookedSeats() {
+  const key = getBookedSeatsKey();
+  if (!state.bookedSeats[key]) {
+    // Initialize with default booked seats from movie data
+    state.bookedSeats[key] = [...state.currentMovie.bookedSeats];
+  }
+  return state.bookedSeats[key];
+}
+
+function openSeatModal() {
+  const movie = state.currentMovie;
+  $('seatMovieTitle').textContent = movie.title;
+  $('seatShowInfo').textContent = `🎬 ${state.selectedShowtime}`;
+  $('seatDateInfo').textContent = `📍 CineVault Multiplex, NTPC Township`;
+
+  // Set default date to today
+  const dateInput = $('bookingDate');
+  dateInput.min = getTodayDate();
+  if (!dateInput.value) dateInput.value = getTodayDate();
+
+  state.selectedSeats = [];
+  renderSeatMap();
+  updateSeatSummary();
+  openOverlay('seatModalOverlay');
+}
+
+function renderSeatMap() {
+  const container = $('seatContainer');
+  const bookedSeats = getBookedSeats();
+
+  container.innerHTML = SEAT_LAYOUT.map(row => `
+    <div class="seat-row">
+      <span class="row-label">${row.row}</span>
+      ${row.left.map(seatId => {
+        const isBooked = bookedSeats.includes(seatId);
+        const isSelected = state.selectedSeats.includes(seatId);
+        const cls = isBooked ? 'booked' : isSelected ? 'selected' : '';
+        return `<div class="seat ${cls}" id="seat-${seatId}" data-seat="${seatId}"
+          onclick="toggleSeat('${seatId}')" title="${seatId}">${seatId}</div>`;
+      }).join('')}
+      <div class="seat-spacer"></div>
+      ${row.right.map(seatId => {
+        const isBooked = bookedSeats.includes(seatId);
+        const isSelected = state.selectedSeats.includes(seatId);
+        const cls = isBooked ? 'booked' : isSelected ? 'selected' : '';
+        return `<div class="seat ${cls}" id="seat-${seatId}" data-seat="${seatId}"
+          onclick="toggleSeat('${seatId}')" title="${seatId}">${seatId}</div>`;
+      }).join('')}
+      <span class="row-label">${row.row}</span>
+    </div>
+  `).join('');
+}
+
+function toggleSeat(seatId) {
+  const bookedSeats = getBookedSeats();
+  if (bookedSeats.includes(seatId)) return; // can't select booked seat
+
+  const idx = state.selectedSeats.indexOf(seatId);
+  if (idx === -1) {
+    if (state.selectedSeats.length >= 8) {
+      showToast('You can select up to 8 seats at once', 'error');
+      return;
+    }
+    state.selectedSeats.push(seatId);
+  } else {
+    state.selectedSeats.splice(idx, 1);
+  }
+
+  // Update the individual seat element
+  const el = document.getElementById(`seat-${seatId}`);
+  if (el) {
+    el.className = `seat ${state.selectedSeats.includes(seatId) ? 'selected' : ''}`;
+  }
+  updateSeatSummary();
+}
+
+function updateSeatSummary() {
+  const seats = state.selectedSeats;
+  const price = state.currentMovie ? state.currentMovie.price : 0;
+  const total = seats.length * price;
+
+  $('selectedSeatsDisplay').textContent = seats.length ? seats.join(', ') : 'None';
+  $('totalPrice').textContent = `₹${total.toLocaleString('en-IN')} (${seats.length} × ₹${price})`;
+}
+
+// Re-render when date changes
+$('bookingDate').addEventListener('change', () => {
+  state.selectedSeats = [];
+  renderSeatMap();
+  updateSeatSummary();
+  showToast(`Showing availability for ${formatDate($('bookingDate').value)}`);
+});
+
+$('closeSeatModal').addEventListener('click', () => closeOverlay('seatModalOverlay'));
+$('seatModalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeOverlay('seatModalOverlay');
+});
+
+$('proceedToPayment').addEventListener('click', () => {
+  if (state.selectedSeats.length === 0) {
+    showToast('Please select at least one seat', 'error');
+    return;
+  }
+  closeOverlay('seatModalOverlay');
+  openBookingForm();
+});
+
+// ============================================================
+// BOOKING FORM
+// ============================================================
+function openBookingForm() {
+  const movie = state.currentMovie;
+  const seats = state.selectedSeats;
+  const price = movie.price * seats.length;
+
+  $('formMovieTitle').textContent = `🎬 ${movie.title}`;
+  $('formShowInfo').textContent = `🕐 ${state.selectedShowtime}`;
+  $('formSeats').textContent = `💺 ${seats.join(', ')}`;
+  $('formTotalAmount').textContent = `₹${price.toLocaleString('en-IN')}`;
+
+  // Prefill from logged-in user
+  if (state.user) {
+    $('formName').value = state.user.name || '';
+    $('formEmail').value = state.user.email || '';
+    $('formEmpId').value = state.user.empId || '';
+  }
+
+  openOverlay('bookingFormOverlay');
+}
+
+$('closeBookingForm').addEventListener('click', () => closeOverlay('bookingFormOverlay'));
+$('bookingFormOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeOverlay('bookingFormOverlay');
+});
+
+$('confirmBookingBtn').addEventListener('click', () => {
+  const name = $('formName').value.trim();
+  const empId = $('formEmpId').value.trim();
+  const email = $('formEmail').value.trim();
+  const phone = $('formPhone').value.trim();
+
+  if (!name || !empId || !email || !phone) {
+    showToast('Please fill in all required fields', 'error');
+    return;
+  }
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    showToast('Please enter a valid email address', 'error');
+    return;
+  }
+
+  // Simulate payment processing
+  $('confirmBookingBtn').textContent = 'Processing Payment...';
+  $('confirmBookingBtn').disabled = true;
+
+  setTimeout(() => {
+    processBooking({
+      name,
+      empId,
+      email,
+      phone,
+      gender: $('formGender').value,
+      age: $('formAge').value,
+      payment: document.querySelector('input[name="payment"]:checked').value
+    });
+    $('confirmBookingBtn').textContent = 'Confirm & Pay →';
+    $('confirmBookingBtn').disabled = false;
+  }, 1500);
+});
+
+// ============================================================
+// PROCESS BOOKING
+// ============================================================
+function processBooking(userDetails) {
+  const movie = state.currentMovie;
+  const seats = [...state.selectedSeats];
+  const showtime = state.selectedShowtime;
+  const date = $('bookingDate').value || getTodayDate();
+  const ticketId = generateTicketId();
+  const totalAmount = movie.price * seats.length;
+
+  // Mark seats as booked
+  const key = `${movie.id}_${date}`;
+  if (!state.bookedSeats[key]) state.bookedSeats[key] = [...movie.bookedSeats];
+  state.bookedSeats[key].push(...seats);
+
+  // Save booking to state
+  const booking = {
+    ticketId,
+    movieId: movie.id,
+    movieTitle: movie.title,
+    movieEmoji: movie.emoji,
+    showtime,
+    date,
+    seats,
+    totalAmount,
+    userDetails,
+    bookedAt: new Date().toISOString(),
+    status: 'Confirmed'
+  };
+  state.bookings.unshift(booking);
+
+  // Reset seat selection
+  state.selectedSeats = [];
+
+  closeOverlay('bookingFormOverlay');
+  showConfirmation(booking);
+}
+
+// ============================================================
+// CONFIRMATION
+// ============================================================
+function showConfirmation(booking) {
+  const card = $('ticketCard');
+  card.innerHTML = `
+    <div class="ticket-row">
+      <span>Movie</span>
+      <span>${booking.movieEmoji} ${booking.movieTitle}</span>
+    </div>
+    <div class="ticket-row">
+      <span>Show Date</span>
+      <span>${formatDate(booking.date)}</span>
+    </div>
+    <div class="ticket-row">
+      <span>Showtime</span>
+      <span>${booking.showtime}</span>
+    </div>
+    <div class="ticket-row">
+      <span>Seats</span>
+      <span>${booking.seats.join(', ')}</span>
+    </div>
+    <div class="ticket-row">
+      <span>Name</span>
+      <span>${booking.userDetails.name}</span>
+    </div>
+    <div class="ticket-row">
+      <span>Employee ID</span>
+      <span>${booking.userDetails.empId}</span>
+    </div>
+    <div class="ticket-row">
+      <span>Payment</span>
+      <span>${capitalizePayment(booking.userDetails.payment)} ✓</span>
+    </div>
+    <div class="ticket-row">
+      <span>Total Paid</span>
+      <span>₹${booking.totalAmount.toLocaleString('en-IN')}</span>
+    </div>
+    <div class="ticket-id">TICKET ID: ${booking.ticketId}</div>
+  `;
+
+  openOverlay('confirmOverlay');
+  showToast('Booking confirmed! Enjoy your movie 🎉', 'success');
+}
+
+function capitalizePayment(p) {
+  const map = { upi: 'UPI Payment', card: 'Card Payment', netbanking: 'Net Banking' };
+  return map[p] || p;
+}
+
+$('closeConfirm').addEventListener('click', () => {
+  closeOverlay('confirmOverlay');
+});
+
+$('downloadTicket').addEventListener('click', () => {
+  const booking = state.bookings[0];
+  if (!booking) return;
+
+  const content = `
+=================================
+        CINEVAULT TICKET
+  NTPC LTD. Movie Booking System
+=================================
+Ticket ID : ${booking.ticketId}
+Movie     : ${booking.movieTitle}
+Date      : ${formatDate(booking.date)}
+Showtime  : ${booking.showtime}
+Seats     : ${booking.seats.join(', ')}
+---------------------------------
+Name      : ${booking.userDetails.name}
+Emp. ID   : ${booking.userDetails.empId}
+Email     : ${booking.userDetails.email}
+Phone     : ${booking.userDetails.phone}
+---------------------------------
+Amount    : Rs. ${booking.totalAmount}
+Payment   : ${capitalizePayment(booking.userDetails.payment)}
+Status    : CONFIRMED ✓
+=================================
+Venue: CineVault Multiplex
+NTPC Township, Talcher, Odisha
+=================================
+  `.trim();
+
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${booking.ticketId}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Ticket downloaded!', 'success');
+});
+
+// ============================================================
+// MY BOOKINGS
+// ============================================================
+$('myBookingsBtn').addEventListener('click', () => openMyBookings());
+
+function openMyBookings() {
+  const list = $('bookingsList');
+  if (!state.bookings.length) {
+    list.innerHTML = `
+      <div class="no-bookings">
+        <p style="font-size:40px;margin-bottom:12px">🎟️</p>
+        <p>No bookings yet!</p>
+        <p class="hint">Book a movie to see your tickets here.</p>
+      </div>`;
+  } else {
+    list.innerHTML = state.bookings.map(b => `
+      <div class="booking-list-item">
+        <div>
+          <div class="booking-list-movie">${b.movieEmoji} ${b.movieTitle}</div>
+          <div class="booking-list-details">
+            ${formatDate(b.date)} · ${b.showtime} · Seats: ${b.seats.join(', ')} · ₹${b.totalAmount}
+          </div>
+          <div class="booking-list-details" style="margin-top:4px;font-family:monospace;font-size:11px;color:var(--text-dimmer)">
+            ID: ${b.ticketId}
+          </div>
+        </div>
+        <div class="booking-list-status">✓ ${b.status}</div>
+      </div>
+    `).join('');
+  }
+  openOverlay('myBookingsOverlay');
+}
+
+$('closeMyBookings').addEventListener('click', () => closeOverlay('myBookingsOverlay'));
+$('myBookingsOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeOverlay('myBookingsOverlay');
+});
+
+// ============================================================
+// SEARCH & FILTER
+// ============================================================
+function filterMovies() {
+  const query = $('searchInput').value.toLowerCase().trim();
+  const genre = $('genreFilter').value;
+
+  state.filteredMovies = MOVIES.filter(m => {
+    const matchQuery = !query ||
+      m.title.toLowerCase().includes(query) ||
+      m.genre.toLowerCase().includes(query) ||
+      m.cast.toLowerCase().includes(query) ||
+      m.description.toLowerCase().includes(query);
+    const matchGenre = !genre || m.genre === genre;
+    return matchQuery && matchGenre;
+  });
+  renderMovies(state.filteredMovies);
+}
+
+$('searchBtn').addEventListener('click', filterMovies);
+$('searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') filterMovies(); });
+$('genreFilter').addEventListener('change', filterMovies);
+
+// ============================================================
+// AUTH
+// ============================================================
+$('loginToggle').addEventListener('click', () => {
+  $('loginTab').click();
+  openOverlay('authOverlay');
+});
+$('registerToggle').addEventListener('click', () => {
+  $('registerTab').click();
+  openOverlay('authOverlay');
+});
+$('closeAuth').addEventListener('click', () => closeOverlay('authOverlay'));
+$('authOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeOverlay('authOverlay');
+});
+
+$('loginTab').addEventListener('click', function() {
+  this.classList.add('active');
+  $('registerTab').classList.remove('active');
+  $('loginForm').classList.remove('hidden');
+  $('registerForm').classList.add('hidden');
+});
+
+$('registerTab').addEventListener('click', function() {
+  this.classList.add('active');
+  $('loginTab').classList.remove('active');
+  $('registerForm').classList.remove('hidden');
+  $('loginForm').classList.add('hidden');
+});
+
+$('loginBtn').addEventListener('click', () => {
+  const id = $('loginId').value.trim();
+  const pass = $('loginPass').value.trim();
+  if (!id || !pass) {
+    showToast('Please enter your credentials', 'error');
+    return;
+  }
+  state.user = { name: 'Guest User', email: id, empId: 'NTPC-GUEST' };
+  updateHeaderAuth();
+  closeOverlay('authOverlay');
+  showToast(`Welcome back! Logged in as ${id}`, 'success');
+});
+
+$('registerBtn').addEventListener('click', () => {
+  const name = $('regName').value.trim();
+  const email = $('regEmail').value.trim();
+  const empId = $('regEmpId').value.trim();
+  const pass = $('regPass').value.trim();
+  if (!name || !email || !pass) {
+    showToast('Please fill in all fields', 'error');
+    return;
+  }
+  state.user = { name, email, empId };
+  updateHeaderAuth();
+  closeOverlay('authOverlay');
+  showToast(`Account created! Welcome, ${name} 🎉`, 'success');
+});
+
+function updateHeaderAuth() {
+  if (state.user) {
+    $('loginToggle').textContent = state.user.name.split(' ')[0];
+    $('loginToggle').style.color = 'var(--gold)';
+    $('registerToggle').textContent = 'Logout';
+    $('registerToggle').onclick = () => {
+      state.user = null;
+      $('loginToggle').textContent = 'Login';
+      $('loginToggle').style.color = '';
+      $('loginToggle').onclick = null;
+      $('registerToggle').textContent = 'Register';
+      $('registerToggle').onclick = null;
+      rebindAuth();
+      showToast('Logged out successfully');
+    };
+  }
+}
+
+function rebindAuth() {
+  $('loginToggle').addEventListener('click', () => {
+    $('loginTab').click();
+    openOverlay('authOverlay');
+  }, { once: true });
+  $('registerToggle').addEventListener('click', () => {
+    $('registerTab').click();
+    openOverlay('authOverlay');
+  }, { once: true });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderMovies(state.filteredMovies);
+
+  // Set min date for booking
+  const today = getTodayDate();
+  $('bookingDate').min = today;
+  $('bookingDate').value = today;
+
+  console.log('%c🎬 CineVault — Movie Ticket Booking System', 'color:#e8c97a;font-size:16px;font-weight:bold');
+  console.log('%cDeveloped at NTPC Ltd., Talcher, Odisha', 'color:#9996a0');
+  console.log('%cBy Shakti Swarup Dash (Regd. No. 2201292273)', 'color:#9996a0');
+  console.log('%cGuided by: Y. Sriniwas Rao & Sh. Subasish Das', 'color:#9996a0');
+});
+
+// Expose globally for inline onclick
+window.openMovieModal = openMovieModal;
+window.selectShowtime = selectShowtime;
+window.toggleSeat = toggleSeat;
+
+</script>
+</body>
+</html>
